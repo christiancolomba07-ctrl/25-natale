@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3a0d12" />
+    <meta name="description" content="Un piccolo pensiero di Natale, da aprire a mezzanotte." />
+    <title>Buon Natale, amore mio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="glow glow-c"></div>
+      <div class="lights" id="lights"></div>
+      <canvas id="snow" class="snow"></canvas>
+    </div>
+
+    <section id="lock-screen" class="lock-screen" aria-live="polite">
+      <div class="lock-card">
+        <p class="kicker">25 dicembre 2026</p>
+        <h1>Qualcosa di speciale<br />ti aspetta a mezzanotte</h1>
+        <p class="lock-lead">
+          Fino ad allora, resta qui con i fiocchi e un po’ di attesa.
+        </p>
+        <div class="countdown" id="countdown" role="timer" aria-label="Conto alla rovescia fino a Natale">
+          <div class="count-unit">
+            <span class="count-value" data-unit="days">00</span>
+            <span class="count-label">Giorni</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-value" data-unit="hours">00</span>
+            <span class="count-label">Ore</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-value" data-unit="minutes">00</span>
+            <span class="count-label">Minuti</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-value" data-unit="seconds">00</span>
+            <span class="count-label">Secondi</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="preview-btn" id="preview-btn">
+        Anteprima (solo per me)
+      </button>
+    </section>
+
+    <main id="main-content" class="main-content" hidden>
+      <header class="hero">
+        <p class="kicker">Natale 2026</p>
+        <h1>Buon Natale, amore mio</h1>
+        <p class="hero-lead">Un pensiero, una lettera e qualche ricordo da tenere vicino.</p>
+        <div class="ornament" aria-hidden="true">✦ · ✦ · ✦</div>
+      </header>
+
+      <section class="section letter-section" aria-labelledby="letter-title">
+        <h2 id="letter-title">La lettera</h2>
+        <figure class="letter-frame">
+          <button type="button" class="letter-open" id="letter-open" aria-label="Apri la lettera in grande">
+            <img
+              id="letter-image"
+              src="./assets/lettera-natale.jpeg"
+              alt="Lettera di Natale scritta a mano"
+              width="900"
+              height="1200"
+            />
+          </button>
+          <figcaption class="letter-caption">Tocca la lettera per aprirla e ingrandirla</figcaption>
+        </figure>
+        <div class="letter-actions">
+          <a class="btn btn-gold" id="download-letter" href="./assets/lettera-natale.jpeg" download="lettera-natale.jpg">
+            Scarica la lettera
+          </a>
+          <button type="button" class="btn btn-ghost" id="toggle-text" aria-expanded="false" aria-controls="letter-text">
+            Leggi in formato testo
+          </button>
+        </div>
+        <article id="letter-text" class="letter-text" hidden>
+          <p>Ho saputo che tu mi hai fatto una pagina intera… e io, con la mia scrittura a piede d'anatra, se provavo a fare lo stesso ti lasciavo un elettrocardiogramma sul foglio. Quindi te lo stampo così, almeno non devi chiamare la NASA per tradurlo.</p>
+          <p>A Natale ci pensiamo tutti a fare i buoni, ma io per sicurezza te lo metto nero su bianco: in questi mesi abbiamo accumulato una quantità di momenti belli che non me l'aspettavo nemmeno. Giorni tranquilli, uscite improvvisate, risate a caso, qualche casino normale e quella complicità che non serve spiegare.</p>
+          <p>Non sono mai stato il tipo da frasi da film o discorsi costruiti, ma con te è tutto molto più comodo: hai quel talento raro di farmi ridere anche quando vorrei solo spegnere il cervello, e di renderti indispensabile senza nemmeno chiedere il permesso.</p>
+          <p>Non ho cercato qualcosa di esagerato, volevo solo un piccolo pensiero per farti capire quanto ci tengo e per dirti grazie di esserci sempre, di sopportarmi nei giorni storti e di rendere ogni momento un po' più vivo.</p>
+          <p>Buon Natale, amore mio. Al di là delle battute, mi fai stare davvero bene e non vedo l'ora di continuare a costruire tutto il resto insieme a te.</p>
+          <p class="letter-sign">Il tuo Amore.</p>
+        </article>
+      </section>
+
+      <section class="section gallery-section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">I nostri momenti</h2>
+        <p class="section-lead">Una piccola raccolta da sfogliare, senza fretta.</p>
+        <div class="gallery" id="gallery"></div>
+        <p class="gallery-empty" id="gallery-empty" hidden>
+          Le foto arriveranno qui. Metti i file in <code>assets/foto/</code> come <code>01.jpg</code>, <code>02.jpg</code>…
+        </p>
+      </section>
+
+      <footer class="footer">
+        <p>Con affetto, a mezzanotte di Natale.</p>
+      </footer>
+    </main>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Chiudi">×</button>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Immagine precedente">‹</button>
+      <div class="lb-stage" id="lb-stage">
+        <img id="lb-image" alt="" />
+      </div>
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Immagine successiva">›</button>
+      <div class="lb-tools" id="lb-tools">
+        <button type="button" id="lb-zoom-out" aria-label="Riduci zoom">−</button>
+        <button type="button" id="lb-zoom-reset" aria-label="Ripristina zoom">1:1</button>
+        <button type="button" id="lb-zoom-in" aria-label="Ingrandisci">+</button>
+      </div>
+      <p class="lb-counter" id="lb-counter"></p>
+    </div>
+
+    <div id="preview-modal" class="preview-modal" hidden>
+      <form class="preview-card" id="preview-form">
+        <p>Inserisci il codice per sbloccare l’anteprima.</p>
+        <label class="sr-only" for="preview-code">Codice anteprima</label>
+        <input id="preview-code" name="code" type="password" autocomplete="off" inputmode="numeric" />
+        <p class="preview-error" id="preview-error" hidden>Codice non valido.</p>
+        <div class="preview-actions">
+          <button type="submit" class="btn btn-gold">Apri</button>
+          <button type="button" class="btn btn-ghost" id="preview-cancel">Annulla</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
